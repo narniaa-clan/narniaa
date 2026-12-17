@@ -1,0 +1,68 @@
+name: Registro de ataques
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # cada hora, en el minuto 17 (a la hora en punto GitHub suele demorarse)
+  workflow_dispatch:         # botón "Run workflow" para ejecutarlo a mano
+
+permissions:
+  contents: write   # guardar historial.sql en el repositorio
+  pages: write      # publicar el reporte
+  id-token: write
+
+concurrency:
+  group: registro
+  cancel-in-progress: false
+
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Si la API falla, este paso queda en rojo (GitHub te avisa por correo),
+      # pero igual se guarda y se publica lo que se alcanzó a registrar.
+      - name: Consultar la API y generar el reporte
+        env:
+          COC_API_KEY: ${{ secrets.COC_API_KEY }}
+          COC_CLAN_TAG: "#2GRV9J08V"
+          COC_USAR_PROXY: "true"
+          TZ: America/Argentina/Buenos_Aires
+        run: python registro_coc.py
+
+      - name: Guardar el historial
+        if: ${{ !cancelled() && hashFiles('historial.sql') != '' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historial.sql
+          if git diff --cached --quiet; then
+            echo "Sin datos nuevos."
+          else
+            git commit -m "Registro $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push
+          fi
+
+      - name: Preparar la página
+        if: ${{ !cancelled() && hashFiles('salida/reporte.html') != '' }}
+        run: cp salida/reporte.html salida/index.html
+
+      - uses: actions/configure-pages@v5
+        if: ${{ !cancelled() && hashFiles('salida/index.html') != '' }}
+
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !cancelled() && hashFiles('salida/index.html') != '' }}
+        with:
+          path: salida
+
+      - id: publicar
+        if: ${{ !cancelled() && hashFiles('salida/index.html') != '' }}
+        uses: actions/deploy-pages@v4
