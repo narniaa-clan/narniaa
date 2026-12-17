@@ -1,0 +1,5 @@
+config.json
+registro.db
+registro.log
+salida/
+__pycache__/
