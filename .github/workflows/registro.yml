@@ -2,7 +2,7 @@ name: Registro de ataques
 
 on:
   schedule:
-    - cron: "17 * * * *"   # cada hora, en el minuto 17 (a la hora en punto GitHub suele demorarse)
+    - cron: "7,22,37,52 * * * *"   # cada 15 minutos (fuera de la hora en punto, que GitHub demora)
   workflow_dispatch:         # botón "Run workflow" para ejecutarlo a mano
 
 permissions:
