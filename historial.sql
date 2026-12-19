@@ -39,13 +39,14 @@ INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bo
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#9LPCRRRC0', 'Steliuz.', 6, 5, 1, 10671);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#9RPG98CCJ', 'SCRAP', 2, 5, 0, 3410);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#G0V99PU99', 'liam', 6, 5, 1, 12057);
-INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#GLVJ8JUCU', 'che la neg', 4, 5, 1, 7783);
+INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#GLVJ8JUCU', 'che la neg', 6, 5, 1, 11123);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#GR02QJPYL', 'ꛤຮꪗᥫ᥆ꤪꤨ', 2, 5, 1, 4649);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#GULJU9CGY', 'macosT.T', 4, 5, 1, 9228);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#L98R8JCC2', 'Mrpandita546', 6, 5, 1, 8746);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#LGQV0C8UV', 'Tony Castillo', 6, 5, 1, 11357);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#PJ0JY02PY', 'SIMONE BARRACO', 6, 5, 1, 14024);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#PQVGYL0UR', 'gael03', 1, 5, 0, 1910);
+INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#QGPURGVGC', 'Juanillo_0', 6, 5, 1, 10523);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#R2P902GLQ', 'mati', 6, 5, 1, 14569);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#R8LYG0L8Q', 'Tinarda', 4, 5, 1, 7996);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261218T070000.000Z', '#R8PVYGPJY', 'matageys', 6, 5, 1, 12367);
@@ -118,7 +119,7 @@ INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_
 INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261127T070000.000Z', '20261130T070000.000Z', 'ended', 297308, 9, 156, 47, 112, 130);
 INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261204T070000.000Z', '20261207T070000.000Z', 'ended', 318534, 8, 167, 48, 113, 0);
 INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261211T070000.000Z', '20261214T070000.000Z', 'ended', 366076, 9, 188, 55, 117, 0);
-INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261218T070000.000Z', '20261221T070000.000Z', 'ongoing', 192359, 4, 93, 28, 0, 0);
+INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261218T070000.000Z', '20261221T070000.000Z', 'ongoing', 206222, 5, 101, 30, 0, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#2PRG9R0Q0', 'violaanos', 'admin', 15, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#8QRVP9VCQ', '⚠EynerJ⚠', 'admin', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#8RYLC0QU', 'Alan Ferrand', 'admin', 14, 1);
