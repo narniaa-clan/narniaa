@@ -1,6 +1,7 @@
 """Genera el reporte HTML del registro de ataques.
 
-Tres pestañas, una por tipo: Guerras, Liga de Guerras y Capital.
+Una pestaña por tipo (Guerras, Liga de Guerras y Capital) y otra, Faltas, que cuenta
+cuántas veces no atacó cada jugador.
 """
 import html
 from collections import defaultdict
@@ -376,6 +377,128 @@ def panel_capital(db, nombres):
 
 
 # ----------------------------------------------------------------------------
+# Faltas: quién no atacó y cuántas veces
+# ----------------------------------------------------------------------------
+
+MARCAS = {"si": ("✓", "atacó"), "medio": ("½", "no usó todos sus ataques"), "no": ("✕", "no atacó")}
+
+
+def asistencia(ataques, disponibles):
+    if not ataques:
+        return "no"
+    return "medio" if ataques < (disponibles or 0) else "si"
+
+
+def reunir_faltas(db):
+    """Asistencia de cada jugador a cada guerra, día de liga y fin de semana de capital.
+
+    Solo cuenta lo que se conoce completo: guerras cuyo final se registró, y fines de semana
+    terminados en los que se guardó la lista de miembros. Así nadie suma una falta por datos
+    que no se llegaron a ver. Devuelve (jugadores, eventos contados por tipo, guerras omitidas).
+    """
+    jugadores, contados, omitidas = {}, {"normal": 0, "liga": 0, "capital": 0}, 0
+
+    def anotar(tag, nombre, tipo, estado, detalle):
+        j = jugadores.setdefault(tag, {"nombre": nombre, "normal": [], "liga": [], "capital": []})
+        j["nombre"] = nombre or j["nombre"]
+        j[tipo].append((estado, detalle))
+
+    for g in db.execute("SELECT * FROM guerras ORDER BY inicio").fetchall():
+        if g["estado"] != "warEnded":
+            omitidas += ya_paso(g["fin"])
+            continue
+        contados[g["tipo"]] += 1
+        apm = g["ataques_por_miembro"] or 1
+        for m in db.execute("SELECT * FROM miembros_guerra WHERE guerra_id = ?", (g["id"],)):
+            anotar(m["tag"], m["nombre"], g["tipo"], asistencia(m["ataques"], apm),
+                   f'{dia(g["inicio"])} vs {g["rival_nombre"]}: {m["ataques"]} de {apm}')
+
+    for t in db.execute("SELECT * FROM incursiones WHERE estado = 'ended' ORDER BY inicio").fetchall():
+        miembros = {m["tag"]: m["nombre"] for m in
+                    db.execute("SELECT * FROM miembros_en_incursion WHERE inicio = ?", (t["inicio"],))}
+        atacaron = {a["tag"]: a for a in db.execute("SELECT * FROM ataques_capital WHERE inicio = ?", (t["inicio"],))}
+        if not miembros or not atacaron:
+            continue
+        contados["capital"] += 1
+        for tag in miembros.keys() | atacaron.keys():
+            a = atacaron.get(tag)
+            hechos = a["ataques"] if a else 0
+            limite = (a["limite"] or 0) + (a["bonus"] or 0) if a else 0
+            anotar(tag, a["nombre"] if a else miembros[tag], "capital", asistencia(hechos, limite),
+                   f'{dia(t["inicio"])}: ' + (f"{hechos} de {limite}" if a else "no atacó"))
+    return jugadores, contados, omitidas
+
+
+def total_faltas(j):
+    return sum(estado == "no" for tipo in ("normal", "liga", "capital") for estado, _ in j[tipo])
+
+
+def celda_faltas(eventos):
+    if not eventos:
+        return '<span class="tenue">–</span>'
+    faltas = sum(estado == "no" for estado, _ in eventos)
+    puntos = "".join(f'<i class="marca {estado}" title="{e(detalle)}">{MARCAS[estado][0]}</i>'
+                     for estado, detalle in eventos[-10:])
+    return (f'<div><b class="{"rojo" if faltas else "verde"}">{faltas}</b> de {len(eventos)}</div>'
+            f'<div class="marcas">{puntos}</div>')
+
+
+def tabla_faltas(lista, tipos):
+    titulos = {"normal": "Guerras", "liga": "Liga", "capital": "Capital"}
+    filas = "".join(
+        f'<tr><td><b>{e(nombre)}</b></td>' + "".join(f"<td>{celda_faltas(j[t])}</td>" for t in tipos)
+        + f'<td class="n"><b class="total-faltas {"rojo" if total_faltas(j) else "verde"}">{total_faltas(j)}</b></td></tr>'
+        for nombre, j in lista)
+    return ('<div class="scroll"><table class="rank"><thead><tr><th>Jugador</th>'
+            + "".join(f"<th>{titulos[t]}</th>" for t in tipos)
+            + f'<th class="n">Total</th></tr></thead><tbody>{filas}</tbody></table></div>')
+
+
+def panel_faltas(db, nombres):
+    jugadores, contados, omitidas = reunir_faltas(db)
+    if not jugadores:
+        return vacio("Todavía no terminó ninguna guerra ni fin de semana de capital con datos completos.")
+    tipos = [t for t in ("normal", "liga", "capital") if contados[t]]
+
+    def orden(par):
+        eventos = sum(len(par[1][t]) for t in tipos)
+        return -total_faltas(par[1]), eventos, par[0].lower()
+
+    todos = sorted(((nombres.get(tag) or j["nombre"] or tag, j, tag) for tag, j in jugadores.items()),
+                   key=lambda x: orden(x[:2]))
+    actuales = [(n, j) for n, j, tag in todos if tag in nombres]
+    con = [x for x in actuales if total_faltas(x[1])]
+    sin = [x for x in actuales if not total_faltas(x[1])]
+    idos = [(n, j) for n, j, tag in todos if tag not in nombres]
+
+    leyenda = "".join(f'<span><i class="marca {k}">{s}</i> {t}</span>' for k, (s, t) in MARCAS.items())
+    partes = [
+        '<h2>Quién no atacó</h2>',
+        '<div class="kpis">'
+        f'<div class="kpi"><span>Guerras contadas</span><b>{contados["normal"]}</b></div>'
+        + (f'<div class="kpi"><span>Días de liga contados</span><b>{contados["liga"]}</b></div>' if contados["liga"] else "")
+        + f'<div class="kpi"><span>Fines de semana contados</span><b>{contados["capital"]}</b></div>'
+        f'<div class="kpi"><span>Jugadores con faltas</span><b class="{"rojo" if con else "verde"}">{len(con)}</b></div></div>',
+        '<p class="info">«2 de 3» quiere decir que no hizo ningún ataque en 2 de las 3 en que le tocaba. '
+        'En guerras solo cuentan las que lo tuvieron en la alineación. '
+        'Los cuadritos van de la más vieja a la más nueva (hasta las últimas 10).</p>',
+        f'<div class="leyenda">{leyenda}</div>',
+    ]
+    if omitidas:
+        partes.append(f'<p class="info">No se {"cuenta 1 guerra" if omitidas == 1 else f"cuentan {omitidas} guerras"}: '
+                      'el final no se llegó a registrar y podría faltar algún ataque.</p>')
+    partes.append(tabla_faltas(con, tipos) if con else vacio("Nadie del clan tiene faltas registradas."))
+    for titulo, lista in (("Nunca faltaron", sin), ("Ya no están en el clan", idos)):
+        if lista:
+            partes.append(f'<details class="tarjeta"><summary><div class="cab-arriba"><b>{titulo}</b>'
+                          f'<span class="tenue">{len(lista)} jugador{"es" if len(lista) != 1 else ""}</span></div></summary>'
+                          f'<div class="cuerpo">{tabla_faltas(lista, tipos)}</div></details>')
+    partes.append('<p class="info">En capital puede figurar con falta alguien que entró al clan con el fin de semana '
+                  'empezado, o que ya había atacado en otro clan.</p>')
+    return "".join(partes)
+
+
+# ----------------------------------------------------------------------------
 # Página
 # ----------------------------------------------------------------------------
 
@@ -448,8 +571,17 @@ tbody tr:nth-child(even) td { background:#fafbfc; }
 .verde { color:var(--verde); } .rojo { color:var(--rojo); } .tenue { color:var(--tenue); }
 details.interno { margin-top:14px; } details.interno > summary { cursor:pointer; color:var(--morado); font-weight:600; font-size:14px; padding:4px 0; }
 .vacio { background:var(--papel); border:1px dashed #cfd4dc; border-radius:12px; padding:22px; color:var(--tenue); text-align:center; margin:10px 0; }
+.marcas { display:flex; gap:3px; margin-top:4px; }
+.marca { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:5px;
+  font-size:11px; font-weight:700; font-style:normal; }
+.marca.si { background:var(--verde-f); color:var(--verde); } .marca.no { background:var(--rojo-f); color:var(--rojo); }
+.marca.medio { background:var(--amarillo-f); color:var(--amarillo); }
+.leyenda { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--tenue); margin:8px 0 12px; }
+.total-faltas { font-size:18px; }
 .js .panel[hidden] { display:none; }
-@media (max-width:600px) { .eq .pts { font-size:24px; } .cab-arriba::after { display:none; } main { padding:4px 12px 40px; } }
+@media (max-width:600px) { .eq .pts { font-size:24px; } .cab-arriba::after { display:none; } main { padding:4px 12px 40px; }
+  #faltas th, #faltas td { padding:8px 5px; } #faltas th { letter-spacing:0; font-size:11px; } #faltas td:first-child { overflow-wrap:anywhere; }
+  #faltas .cuerpo { padding:4px 8px 12px; } #faltas .marcas { flex-wrap:wrap; } }
 """
 
 JS = """
@@ -485,11 +617,13 @@ def generar(db):
   <button data-panel="guerras">⚔️ Guerras<small>{n_guerras}</small></button>
   <button data-panel="liga">🏆 Liga de Guerras<small>{n_liga}</small></button>
   <button data-panel="capital">🏰 Capital<small>{n_capital}</small></button>
+  <button data-panel="faltas">🚫 Faltas</button>
 </nav></div></header>
 <main class="ancho">
 <section class="panel" id="guerras">{panel_guerras(db, nombre_clan, nombres)}</section>
 <section class="panel" id="liga">{panel_liga(db, nombre_clan, nombres)}</section>
 <section class="panel" id="capital">{panel_capital(db, nombres)}</section>
+<section class="panel" id="faltas">{panel_faltas(db, nombres)}</section>
 </main>
 <script>{JS}</script>
 </body></html>"""
