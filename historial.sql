@@ -214,7 +214,7 @@ INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) V
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YG9YYG9UQ', 'Ricard0', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YPGQG800L', 'Jhon xd', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YRVRJ8V9', 'leo cabj', 'admin', 14, 1);
-INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YUV9VU8YJ', 'YATASABA', 'coLeader', 15, 1);
+INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YUV9VU8YJ', 'YATASABA', 'coLeader', 16, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YY8VPV0PU', 'Adrien', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_en_incursion (inicio, tag, nombre) VALUES ('20261218T070000.000Z', '#2PRG9R0Q0', 'violaanos');
 INSERT OR REPLACE INTO miembros_en_incursion (inicio, tag, nombre) VALUES ('20261218T070000.000Z', '#8QRVP9VCQ', '⚠EynerJ⚠');
