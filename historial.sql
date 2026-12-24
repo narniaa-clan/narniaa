@@ -175,7 +175,7 @@ INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) V
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#G0V99PU99', 'liam', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#G28LCVQU0', 'ercules', 'member', 11, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#G89P8YRPR', 'MUERTE', 'coLeader', 15, 1);
-INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#GLVJ8JUCU', 'che la neg', 'member', 13, 1);
+INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#GLVJ8JUCU', 'felipeixao', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#GR02QJPYL', 'ꛤຮꪗᥫ᥆ꤪꤨ', 'admin', 11, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#GULJRQQ2C', '☆♡♥️Nadia.M♥️♡☆', 'admin', 12, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#GULJU9CGY', 'macosT.T', 'admin', 11, 1);
