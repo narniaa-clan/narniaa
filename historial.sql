@@ -151,6 +151,7 @@ INSERT OR REPLACE INTO ataques_guerra (guerra_id, orden, lado, atacante_tag, ata
 INSERT OR REPLACE INTO clan (tag, nombre) VALUES ('#2GRV9J08V', 'NARNIAA');
 INSERT OR REPLACE INTO guerras (id, tipo, estado, inicio_preparacion, inicio, fin, tamano, ataques_por_miembro, rival_tag, rival_nombre, estrellas, destruccion, estrellas_rival, destruccion_rival, temporada_cwl) VALUES ('G20261216T170839.000Z', 'normal', 'warEnded', '20261216T170839.000Z', '20261217T160839.000Z', '20261218T160839.000Z', 20, 2, '#2G20L9LV9', 'TROPA VIBES', 58, 97.95, 60, 100.0, NULL);
 INSERT OR REPLACE INTO guerras (id, tipo, estado, inicio_preparacion, inicio, fin, tamano, ataques_por_miembro, rival_tag, rival_nombre, estrellas, destruccion, estrellas_rival, destruccion_rival, temporada_cwl) VALUES ('G20261221T112218.000Z', 'normal', 'warEnded', '20261221T112218.000Z', '20261222T102218.000Z', '20261223T102218.000Z', 20, 2, '#2CJ82YRVP', 'izeh', 47, 82.75, 18, 35.4, NULL);
+INSERT OR REPLACE INTO guerras (id, tipo, estado, inicio_preparacion, inicio, fin, tamano, ataques_por_miembro, rival_tag, rival_nombre, estrellas, destruccion, estrellas_rival, destruccion_rival, temporada_cwl) VALUES ('G20261225T042333.000Z', 'normal', 'preparation', '20261225T042333.000Z', '20261226T032333.000Z', '20261227T032333.000Z', 15, 2, '#2JUJY9QRL', 'verses', 0, 0.0, 0, 0.0, NULL);
 INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261009T070000.000Z', '20261012T070000.000Z', 'ended', 232486, 9, 139, 46, 109, 0);
 INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261016T070000.000Z', '20261019T070000.000Z', 'ended', 308572, 11, 185, 56, 103, 0);
 INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261023T070000.000Z', '20261026T070000.000Z', 'ended', 343657, 11, 187, 58, 106, 0);
@@ -173,7 +174,7 @@ INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) V
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#9LPCRRRC0', 'Steliuz.', 'member', 15, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#9RPG98CCJ', 'SCRAP', 'admin', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#G0V99PU99', 'liam', 'member', 13, 1);
-INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#G28LCVQU0', 'ercules', 'member', 11, 1);
+INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#G28LCVQU0', 'ercules', 'member', 11, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#G89P8YRPR', 'MUERTE', 'coLeader', 15, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#GLVJ8JUCU', 'felipeixao', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#GR02QJPYL', 'ꛤຮꪗᥫ᥆ꤪꤨ', 'admin', 11, 1);
@@ -307,3 +308,18 @@ INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, po
 INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261221T112218.000Z', '#U9L0JV82', '⚡⚡⚠Tomi⚠⚡⚡', 15, 6, 2);
 INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261221T112218.000Z', '#YRVRJ8V9', 'leo cabj', 14, 11, 2);
 INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261221T112218.000Z', '#YUV9VU8YJ', 'YATASABA', 15, 3, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#8QRVP9VCQ', '⚠EynerJ⚠', 13, 7, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#L98R8JCC2', 'Mrpandita546', 13, 9, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#LGQV0C8UV', 'Tony Castillo', 14, 3, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#PJ0JY02PY', 'SIMONE BARRACO', 12, 12, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#PQVGYL0UR', 'gael03', 13, 10, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#Q202VY90G', 'agente', 12, 11, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#QGPURGVGC', 'Juanillo_0', 13, 8, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#QPVLGC8VG', 'Jose21', 13, 5, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#R2P902GLQ', 'mati', 11, 14, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#R8PVYGPJY', 'matageys', 12, 13, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#RP2JV8QJV', 'turbostero', 15, 2, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#RPUGQ8JV8', 'Agustín', 10, 15, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#U9L0JV82', '⚡⚡⚠Tomi⚠⚡⚡', 15, 1, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#YRVRJ8V9', 'leo cabj', 14, 4, 0);
+INSERT OR REPLACE INTO miembros_guerra (guerra_id, tag, nombre, ayuntamiento, posicion, ataques) VALUES ('G20261225T042333.000Z', '#YY8VPV0PU', 'Adrien', 13, 6, 0);
