@@ -74,15 +74,18 @@ INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bo
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#LGQV0C8UV', 'Tony Castillo', 6, 5, 1, 13985);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#PJ0JY02PY', 'SIMONE BARRACO', 6, 5, 1, 11885);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#PQVGYL0UR', 'gael03', 3, 5, 1, 3986);
+INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#PY0PYLPJ0', 'Facundo', 6, 5, 1, 13651);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#Q202VY90G', 'agente', 6, 5, 1, 12028);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#QGPURGVGC', 'Juanillo_0', 6, 5, 1, 13302);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#R8LYG0L8Q', 'Tinarda', 6, 5, 1, 7426);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#R8PVYGPJY', 'matageys', 6, 5, 1, 11627);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#R9YVQVVL0', 'anc™$', 6, 5, 1, 10995);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#RP2JV8QJV', 'turbostero', 6, 5, 1, 13228);
+INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#RPUGQ8JV8', 'Agustín', 6, 5, 1, 11733);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#RYJP2JGLR', 'Tony Castillo', 6, 5, 1, 11842);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#U9L0JV82', '⚡⚡⚠Tomi⚠⚡⚡', 6, 5, 1, 13605);
 INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#YG9YYG9UQ', 'Ricard0', 6, 5, 1, 10654);
+INSERT OR REPLACE INTO ataques_capital (inicio, tag, nombre, ataques, limite, bonus, oro) VALUES ('20261225T070000.000Z', '#YRVRJ8V9', 'leo cabj', 6, 5, 1, 13572);
 INSERT OR REPLACE INTO ataques_guerra (guerra_id, orden, lado, atacante_tag, atacante_nombre, atacante_th, atacante_pos, defensor_tag, defensor_nombre, defensor_th, defensor_pos, estrellas, destruccion, duracion) VALUES ('G20261216T170839.000Z', 1, 'defensa', '#LUR0JJG2Y', 'ALPHA', 16, 1, '#9JPRQ9CLG', 'J maida', 16, 1, 3, 100.0, 101);
 INSERT OR REPLACE INTO ataques_guerra (guerra_id, orden, lado, atacante_tag, atacante_nombre, atacante_th, atacante_pos, defensor_tag, defensor_nombre, defensor_th, defensor_pos, estrellas, destruccion, duracion) VALUES ('G20261216T170839.000Z', 2, 'ataque', '#R2P902GLQ', 'mati', 10, 19, '#QQJG0PG0L', 'Dareal''s', 11, 19, 1, 50.0, 116);
 INSERT OR REPLACE INTO ataques_guerra (guerra_id, orden, lado, atacante_tag, atacante_nombre, atacante_th, atacante_pos, defensor_tag, defensor_nombre, defensor_th, defensor_pos, estrellas, destruccion, duracion) VALUES ('G20261216T170839.000Z', 3, 'defensa', '#RP0VUCYQL', 'macsben', 13, 14, '#YPGQG800L', 'Jhon xd', 13, 14, 3, 100.0, 77);
@@ -219,7 +222,7 @@ INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_
 INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261204T070000.000Z', '20261207T070000.000Z', 'ended', 318534, 8, 167, 48, 113, 0);
 INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261211T070000.000Z', '20261214T070000.000Z', 'ended', 366076, 9, 188, 55, 117, 0);
 INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261218T070000.000Z', '20261221T070000.000Z', 'ended', 331927, 9, 165, 49, 118, 103);
-INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261225T070000.000Z', '20261228T070000.000Z', 'ongoing', 239940, 5, 118, 35, 0, 0);
+INSERT OR REPLACE INTO incursiones (inicio, fin, estado, oro_total, incursiones_completadas, ataques_totales, distritos_destruidos, medallas_ataque, medallas_defensa) VALUES ('20261225T070000.000Z', '20261228T070000.000Z', 'ongoing', 278896, 6, 136, 42, 0, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#2PRG9R0Q0', 'violaanos', 'admin', 15, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#8QRVP9VCQ', '⚠EynerJ⚠', 'admin', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#8RYLC0QU', 'Alan Ferrand', 'admin', 14, 1);
