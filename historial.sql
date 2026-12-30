@@ -230,7 +230,7 @@ INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) V
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#8RYLC0QU', 'Alan Ferrand', 'admin', 14, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#8VGY28890', 'Rigo_2.0', 'admin', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#989V2G0Y0', 'Depredador', 'leader', 16, 1);
-INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#9CY92JGRR', 'YAK', 'admin', 12, 1);
+INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#9CY92JGRR', 'YAK', 'admin', 12, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#9GVUJLRVP', 'Gabriel', 'coLeader', 14, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#9JPRQ9CLG', 'J maida', 'admin', 16, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#9LPCRRRC0', 'Steliuz.', 'member', 15, 1);
@@ -248,6 +248,8 @@ INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) V
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#LGQ2090G2', 'Juan', 'admin', 9, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#LGQV0C8UV', 'Tony Castillo', 'coLeader', 14, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#LLQPCLL9Y', 'CausedHoney', 'member', 13, 1);
+INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#LR8GUVJYR', 'ariel', 'member', 13, 1);
+INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#LUV2LGGVC', 'destrozacolasXD', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#LVRQLL9YY', 'isa', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#P2RPCG9', 'Horse', 'member', 14, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#PJ0JY02PY', 'SIMONE BARRACO', 'admin', 12, 1);
@@ -256,6 +258,7 @@ INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) V
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q0LUYLVU9', 'yonatan', 'member', 13, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q0YRQ2QJJ', 'Chukyas', 'member', 13, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q202VY90G', 'agente', 'member', 12, 0);
+INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q28L99C2V', 'Axier17', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q9GRUJLPL', '¤☆[ELIAS☆¤]', 'member', 13, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q9RPJYQQV', 'edd sin H', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#QCJ9VQQPP', 'ĢĀŁŁŐ妥', 'member', 13, 0);
@@ -279,10 +282,11 @@ INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) V
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#RYJP2JGLR', 'Tony Castillo', 'member', 10, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#U9L0JV82', '⚡⚡⚠Tomi⚠⚡⚡', 'coLeader', 15, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YG9YYG9UQ', 'Ricard0', 'member', 13, 1);
-INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YPGQG800L', 'Jhon xd', 'member', 13, 1);
+INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YPGQG800L', 'Jhon xd', 'member', 13, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YRVRJ8V9', 'leo cabj', 'admin', 14, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YUV9VU8YJ', 'YATASABA', 'coLeader', 16, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YY8VPV0PU', 'Adrien', 'member', 13, 1);
+INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#YYJVRQCCR', 'DIOS $$', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_en_incursion (inicio, tag, nombre) VALUES ('20261218T070000.000Z', '#2PRG9R0Q0', 'violaanos');
 INSERT OR REPLACE INTO miembros_en_incursion (inicio, tag, nombre) VALUES ('20261218T070000.000Z', '#8QRVP9VCQ', '⚠EynerJ⚠');
 INSERT OR REPLACE INTO miembros_en_incursion (inicio, tag, nombre) VALUES ('20261218T070000.000Z', '#8RYLC0QU', 'Alan Ferrand');
