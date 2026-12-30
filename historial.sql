@@ -255,7 +255,7 @@ INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) V
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#PY0PYLPJ0', 'Facundo', 'member', 14, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q0LUYLVU9', 'yonatan', 'member', 13, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q0YRQ2QJJ', 'Chukyas', 'member', 13, 0);
-INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q202VY90G', 'agente', 'member', 12, 1);
+INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q202VY90G', 'agente', 'member', 12, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q9GRUJLPL', '¤☆[ELIAS☆¤]', 'member', 13, 0);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#Q9RPJYQQV', 'edd sin H', 'member', 13, 1);
 INSERT OR REPLACE INTO miembros_clan (tag, nombre, rol, ayuntamiento, en_clan) VALUES ('#QCJ9VQQPP', 'ĢĀŁŁŐ妥', 'member', 13, 0);
